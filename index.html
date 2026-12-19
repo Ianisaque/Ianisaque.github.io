@@ -51,14 +51,28 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 h2{font:800 clamp(2rem,5vw,3rem)/1.1 var(--display);letter-spacing:-.02em;margin-bottom:44px}
 
 /* projetos: lista em linhas, não cards */
-.proj{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px 40px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);transition:padding-left .25s,background .25s}
+
+/* projetos */
+.proj{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:20px 40px;align-items:start;padding:32px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:padding-left .25s,background .25s}
 .proj:first-of-type{border-top:1px solid var(--line)}
 .proj:hover{padding-left:16px;background:linear-gradient(90deg,rgba(0,255,102,.06),transparent)}
-.proj h3{font:800 1.5rem var(--display)}
-.proj p{color:var(--muted)}
-.proj .stack{grid-column:2;font-size:.92rem;color:var(--neon)}
-.proj .go{grid-column:3;grid-row:1;font-weight:600;color:var(--neon);white-space:nowrap}
-.proj .go::after{content:" ↗"}
+.proj::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none;background:radial-gradient(380px circle at var(--px,50%) var(--py,50%),rgba(0,255,102,.2),transparent 70%)}
+.proj:hover::before{opacity:1}
+.proj h3{font:800 1.5rem var(--display);margin-bottom:16px;transition:color .25s,text-shadow .25s}
+.proj h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.proj:hover h3{color:var(--neon);text-shadow:0 0 18px rgba(0,255,102,.65)}
+.shot{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#0d1a13,#07100c);display:grid;place-items:center;transition:border-color .25s,box-shadow .25s}
+.shot::before{content:attr(data-name);padding:0 16px;text-align:center;font:500 .95rem var(--body);color:var(--muted)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.proj:hover .shot{border-color:rgba(0,255,102,.55);box-shadow:0 0 26px rgba(0,255,102,.2)}
+.proj:hover .shot img{transform:scale(1.04)}
+.info p{color:var(--muted)}
+.info .stack{display:block;margin-top:10px;font-size:.92rem;color:var(--neon)}
+.links{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.links a{position:relative;z-index:2;font-weight:600;color:var(--neon);white-space:nowrap;transition:text-shadow .2s}
+.links a::after{content:" \2197"}
+.links a:hover{text-shadow:0 0 12px var(--neon);text-decoration:underline}
+.links a[hidden]{display:none}
 
 /* sobre */
 .about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
@@ -107,22 +121,15 @@ footer{position:relative;z-index:1}
 .marq div{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font:800 1.5rem var(--display);color:var(--muted)}
 .marq span::after{content:"\2726";margin-left:48px;color:var(--neon);text-shadow:0 0 10px var(--neon)}
 @keyframes mq{to{transform:translateX(-50%)}}
-.proj{position:relative}
-.proj::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none;background:radial-gradient(380px circle at var(--px,50%) var(--py,50%),rgba(0,255,102,.2),transparent 70%)}
-.proj:hover::before{opacity:1}
-.proj h3{transition:color .25s,text-shadow .25s}
-.proj:hover h3{color:var(--neon);text-shadow:0 0 18px rgba(0,255,102,.65)}
-.proj .go{transition:transform .25s,text-shadow .25s}
-.proj:hover .go{transform:translateX(8px);text-shadow:0 0 12px var(--neon)}
 .skills li:hover{box-shadow:0 0 16px rgba(0,255,102,.4)}
 .fade{filter:blur(6px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease}
 .fade.in{filter:none}
 
 @media(max-width:760px){
+  .proj{grid-template-columns:1fr}
+  .links{flex-direction:row;gap:22px;align-items:flex-start}
   nav{gap:16px;font-size:.88rem}
   .hero{padding:72px 0 64px}
-  .proj{grid-template-columns:1fr}
-  .proj .stack,.proj .go{grid-column:1;grid-row:auto}
   .about{grid-template-columns:1fr;gap:40px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -169,40 +176,76 @@ footer{position:relative;z-index:1}
       <h2 class="fade">Projetos</h2>
 
       <!-- Troque os links "#" pelos endereços online (GitHub Pages, Netlify, Vercel) quando publicar cada projeto -->
-      <a class="proj fade" href="https://github.com/Ianisaque">
-        <h3>Gerador de Senhas</h3>
-        <p>Aplicação em Java com Spring Boot e interface web que gera senhas com os critérios que você escolher.</p>
-        <span class="go">Ver código</span>
-        <span class="stack">Java · Spring Boot</span>
-      </a>
-
-      <a class="proj fade" href="https://github.com/Ianisaque">
-        <h3>BGoode Sunglasses</h3>
-        <p>Site de uma loja de óculos de sol, com vitrine de produtos e interações em JavaScript.</p>
-        <span class="go">Ver código</span>
-        <span class="stack">HTML · CSS · JavaScript</span>
-      </a>
-
-      <a class="proj fade" href="https://github.com/Ianisaque/big-bite">
-        <h3>Big Bite</h3>
-        <p>Sistema web de pedidos para uma lanchonete fast-food, feito com Django. O cliente monta o pedido pelo site, a loja acompanha e prepara, e o entregador confirma a entrega, cada um com sua própria tela.</p>
-        <span class="go">Ver código</span>
-        <span class="stack">Python · Django · HTML · CSS</span>
-      </a>
-
-      <a class="proj fade" href="https://github.com/Ianisaque/clinica-fisioterapia-html">
-        <h3>Clínica de fisioterapia</h3>
-        <p>Site institucional de uma clínica, refeito e aperfeiçoado depois do primeiro projeto.</p>
-        <span class="go">Ver código</span>
-        <span class="stack">HTML · CSS</span>
-      </a>
-
-      <a class="proj fade" href="https://github.com/ravinrabit/Finde">
-        <h3>Finde</h3>
-        <p>Site de eventos de Brasília e entorno, feito com Django. Ajuda a informação chegar ao público certo, segmentada por interesse e gênero do evento.</p>
-        <span class="go">Ver código</span>
-        <span class="stack">Python · Django · HTML · CSS</span>
-      </a>
+      <article class="proj fade" data-site="">
+        <div class="main">
+          <h3><a href="https://github.com/Ianisaque" target="_blank" rel="noopener">Gerador de Senhas</a></h3>
+          <div class="shot" data-name="Gerador de Senhas"><img src="img/gerador-senhas.png" alt="Captura de tela do projeto Gerador de Senhas" loading="lazy" onerror="this.remove()"></div>
+        </div>
+        <div class="info">
+          <p>Aplicação em Java com Spring Boot e interface web que gera senhas com os critérios que você escolher.</p>
+          <span class="stack">Java · Spring Boot</span>
+        </div>
+        <div class="links">
+          <a class="go code" href="https://github.com/Ianisaque" target="_blank" rel="noopener">Ver código</a>
+          <a class="go site" href="#" target="_blank" rel="noopener" hidden>Ver site</a>
+        </div>
+      </article>
+      <article class="proj fade" data-site="">
+        <div class="main">
+          <h3><a href="https://github.com/Ianisaque" target="_blank" rel="noopener">BGoode Sunglasses</a></h3>
+          <div class="shot" data-name="BGoode Sunglasses"><img src="img/bgoode-sunglasses.png" alt="Captura de tela do projeto BGoode Sunglasses" loading="lazy" onerror="this.remove()"></div>
+        </div>
+        <div class="info">
+          <p>Site de uma loja de óculos de sol, com vitrine de produtos e interações em JavaScript.</p>
+          <span class="stack">HTML · CSS · JavaScript</span>
+        </div>
+        <div class="links">
+          <a class="go code" href="https://github.com/Ianisaque" target="_blank" rel="noopener">Ver código</a>
+          <a class="go site" href="#" target="_blank" rel="noopener" hidden>Ver site</a>
+        </div>
+      </article>
+      <article class="proj fade" data-site="">
+        <div class="main">
+          <h3><a href="https://github.com/Ianisaque/big-bite" target="_blank" rel="noopener">Big Bite</a></h3>
+          <div class="shot" data-name="Big Bite"><img src="img/big-bite.png" alt="Captura de tela do projeto Big Bite" loading="lazy" onerror="this.remove()"></div>
+        </div>
+        <div class="info">
+          <p>Sistema web de pedidos para uma lanchonete fast-food, feito com Django. O cliente monta o pedido pelo site, a loja acompanha e prepara, e o entregador confirma a entrega, cada um com sua própria tela.</p>
+          <span class="stack">Python · Django · HTML · CSS</span>
+        </div>
+        <div class="links">
+          <a class="go code" href="https://github.com/Ianisaque/big-bite" target="_blank" rel="noopener">Ver código</a>
+          <a class="go site" href="#" target="_blank" rel="noopener" hidden>Ver site</a>
+        </div>
+      </article>
+      <article class="proj fade" data-site="">
+        <div class="main">
+          <h3><a href="https://github.com/Ianisaque/clinica-fisioterapia-html" target="_blank" rel="noopener">Clínica de fisioterapia</a></h3>
+          <div class="shot" data-name="Clínica de fisioterapia"><img src="img/clinica-fisioterapia.png" alt="Captura de tela do projeto Clínica de fisioterapia" loading="lazy" onerror="this.remove()"></div>
+        </div>
+        <div class="info">
+          <p>Site institucional de uma clínica, refeito e aperfeiçoado depois do primeiro projeto.</p>
+          <span class="stack">HTML · CSS</span>
+        </div>
+        <div class="links">
+          <a class="go code" href="https://github.com/Ianisaque/clinica-fisioterapia-html" target="_blank" rel="noopener">Ver código</a>
+          <a class="go site" href="#" target="_blank" rel="noopener" hidden>Ver site</a>
+        </div>
+      </article>
+      <article class="proj fade" data-site="">
+        <div class="main">
+          <h3><a href="https://github.com/ravinrabit/Finde" target="_blank" rel="noopener">Finde</a></h3>
+          <div class="shot" data-name="Finde"><img src="img/finde.png" alt="Captura de tela do projeto Finde" loading="lazy" onerror="this.remove()"></div>
+        </div>
+        <div class="info">
+          <p>Site de eventos de Brasília e entorno, feito com Django. Ajuda a informação chegar ao público certo, segmentada por interesse e gênero do evento.</p>
+          <span class="stack">Python · Django · HTML · CSS</span>
+        </div>
+        <div class="links">
+          <a class="go code" href="https://github.com/ravinrabit/Finde" target="_blank" rel="noopener">Ver código</a>
+          <a class="go site" href="#" target="_blank" rel="noopener" hidden>Ver site</a>
+        </div>
+      </article>
 
     </div>
   </section>
@@ -320,6 +363,14 @@ footer{position:relative;z-index:1}
     b.addEventListener('pointerleave',function(){b.style.transform=''});
   });
 })();
+</script>
+<script>
+document.querySelectorAll('.proj').forEach(function(p){
+  var site=p.getAttribute('data-site');
+  if(!site)return;
+  p.querySelector('h3 a').href=site;
+  var l=p.querySelector('.links .site');l.href=site;l.hidden=false;
+});
 </script>
 </body>
 </html>
